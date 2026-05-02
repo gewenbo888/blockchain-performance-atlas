@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blockchain Performance Atlas · 区块链性能图谱</title>
+
+<meta name="description" content="A bilingual, data-driven side-by-side comparison of 11 major blockchain networks — Bitcoin, Ethereum, Solana, Avalanche, Polkadot, Cosmos, BSC, Arbitrum, Optimism, Polygon, and Psy Protocol — across TPS, finality, cost, decentralization, security, and ecosystem performance.">
+<meta name="keywords" content="blockchain performance, TPS, finality, Bitcoin, Ethereum, Solana, Polkadot, Cosmos, Arbitrum, Optimism, Polygon, Psy Protocol, blockchain trilemma, ZK rollup, 区块链性能, 区块链对比">
+<meta name="author" content="Gewenbo">
+<link rel="canonical" href="https://chains.psyverse.fun/">
+<link rel="alternate" hreflang="en" href="https://chains.psyverse.fun/">
+<link rel="alternate" hreflang="zh-CN" href="https://chains.psyverse.fun/">
+<link rel="alternate" hreflang="x-default" href="https://chains.psyverse.fun/">
+<meta property="og:title" content="Blockchain Performance Atlas · 区块链性能图谱">
+<meta property="og:description" content="11 blockchains, 10 dimensions, side-by-side bilingual. Featured deep-dive on Psy Protocol — privacy-preserving Plonky2 chain that scales to millions.">
+<meta property="og:url" content="https://chains.psyverse.fun/">
+<meta property="og:site_name" content="Psyverse">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blockchain Performance Atlas · 区块链性能图谱">
+<meta name="twitter:description" content="11 blockchains compared on TPS, finality, cost, decentralization. Bilingual EN/中文.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#06080f">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Blockchain Performance Atlas","description":"A bilingual data-driven comparison of major blockchain networks.","url":"https://chains.psyverse.fun/","inLanguage":["en","zh-CN"],"author":{"@type":"Person","name":"Gewenbo","url":"https://psyverse.fun/"},"publisher":{"@type":"Organization","name":"Psyverse","url":"https://psyverse.fun/"}}
+</script>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2306080f'/><path d='M16 6 L24 11 L24 21 L16 26 L8 21 L8 11 Z' fill='none' stroke='%2306b6d4' stroke-width='1.5'/><circle cx='16' cy='16' r='3' fill='%238b5cf6'/></svg>">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #06080f;
+  --bg-2: #0c1020;
+  --bg-3: #131830;
+  --line: #1c2240;
+  --line-2: #2a335c;
+  --fg: #e7ecf2;
+  --fg-2: #aeb6c2;
+  --fg-3: #6b7388;
+  --cyan: #06b6d4;
+  --cyan-glow: #06b6d444;
+  --violet: #8b5cf6;
+  --violet-glow: #8b5cf644;
+  --green: #84cc16;
+  --amber: #fbbf24;
+  --rose: #f43f5e;
+  --psy-glow: #06b6d4;
+}
+body.light {
+  --bg: #f8faff;
+  --bg-2: #eef2fb;
+  --bg-3: #e2e9f5;
+  --line: #d3dcf0;
+  --line-2: #b3bedc;
+  --fg: #1a1d2e;
+  --fg-2: #4a5168;
+  --fg-3: #6b7388;
+  --cyan: #0e7490;
+  --violet: #6d28d9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Space Grotesk', 'Noto Sans SC', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  transition: background .3s, color .3s;
+}
+.mono { font-family: 'JetBrains Mono', monospace; }
+.serif { font-family: 'Cormorant Garamond', 'Noto Serif SC', serif; }
+
+body::after {
+  content: ''; position: fixed; inset: 0;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(6,182,212,.07), transparent 50%),
+    radial-gradient(circle at 85% 100%, rgba(139,92,246,.06), transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+
+/* Nav */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 56px;
+  background: rgba(6,8,15,.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  z-index: 100;
+  display: flex; align-items: center;
+  padding: 0 24px; gap: 14px;
+  transition: background .3s, border-color .3s;
+}
+body.light nav { background: rgba(248,250,255,.85); }
+nav .logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700; font-size: 12px;
+  display: flex; align-items: center; gap: 10px;
+  color: var(--fg); text-decoration: none;
+  letter-spacing: 0.06em;
+}
+nav .logo .glyph {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cyan);
+  position: relative;
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+nav .logo .glyph::after {
+  content: ''; width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--violet);
+  box-shadow: 0 0 8px var(--violet-glow);
+}
+nav .links {
+  display: flex; gap: 14px;
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+nav .links a { color: var(--fg-2); text-decoration: none; transition: color .15s; }
+nav .links a:hover { color: var(--cyan); }
+nav .links a.psy { color: var(--cyan); }
+nav button.ctl {
+  background: transparent; color: var(--fg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all .15s;
+}
+nav button.ctl:hover { color: var(--cyan); border-color: var(--cyan); }
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Hero */
+.hero { padding: 120px 0 60px; }
+.tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--cyan);
+  border: 1px solid var(--line-2);
+  border-radius: 100px;
+  padding: 6px 14px;
+  margin-bottom: 28px;
+  letter-spacing: 0.04em;
+}
+.tag .dot {
+  width: 6px; height: 6px;
+  background: var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--cyan);
+}
+h1 {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-size: clamp(40px, 6.5vw, 70px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  margin-bottom: 24px;
+}
+h1 .en { display: block; font-style: italic; }
+h1 .zh {
+  display: block;
+  font-family: 'Noto Serif SC', serif;
+  font-style: normal;
+  margin-top: 6px;
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.lede-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  margin: 36px 0;
+  max-width: 920px;
+}
+@media (max-width: 720px) { .lede-pair { grid-template-columns: 1fr; gap: 16px; } }
+.lede-pair .l-en, .lede-pair .l-zh {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.65;
+  color: var(--fg-2);
+  font-style: italic;
+}
+.lede-pair .l-zh {
+  font-family: 'Noto Serif SC', serif;
+  font-style: normal;
+}
+.lede-pair .l-en::before, .lede-pair .l-zh::before {
+  content: ''; display: block;
+  width: 24px; height: 1px;
+  background: var(--cyan);
+  margin-bottom: 14px;
+}
+
+.meta-row {
+  display: flex; gap: 20px; flex-wrap: wrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--fg-3);
+  margin: 16px 0 0;
+}
+.meta-row b { color: var(--cyan); font-weight: 500; }
+
+/* Section */
+section.chap {
+  padding: 80px 0;
+  border-top: 1px solid var(--line);
+  position: relative;
+  z-index: 1;
+}
+section.chap.psy {
+  background: linear-gradient(180deg, transparent 0%, rgba(6,182,212,.03) 50%, transparent 100%);
+  border-top: 1px solid var(--cyan);
+  border-bottom: 1px solid var(--cyan);
+}
+.chap-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--cyan);
+  letter-spacing: 0.14em;
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.chap-num::before {
+  content: ''; width: 32px; height: 1px;
+  background: var(--cyan);
+}
+.chap.psy .chap-num { color: var(--cyan); }
+.chap.psy .chap-num::before { background: var(--cyan); box-shadow: 0 0 8px var(--cyan-glow); }
+.chap h2 {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+  line-height: 1.05;
+  font-style: italic;
+}
+.chap h2 .zh {
+  display: block;
+  font-family: 'Noto Serif SC', serif;
+  font-style: normal;
+  font-size: 0.62em;
+  color: var(--fg-2);
+  margin-top: 8px;
+  font-weight: 400;
+}
+
+/* Bilingual block */
+.bi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin: 22px 0;
+  position: relative;
+  max-width: 980px;
+}
+.bi::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 1px;
+  background: var(--line);
+  transform: translateX(-50%);
+}
+.bi .en, .bi .zh {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--fg-2);
+}
+.bi .en {
+  font-family: 'Space Grotesk', sans-serif;
+  padding-right: 12px;
+}
+.bi .zh {
+  font-family: 'Noto Sans SC', sans-serif;
+  padding-left: 12px;
+}
+.bi .en strong, .bi .zh strong { color: var(--fg); font-weight: 600; }
+.bi .en em, .bi .zh em { color: var(--fg); font-style: italic; }
+@media (max-width: 720px) {
+  .bi { grid-template-columns: 1fr; gap: 12px; }
+  .bi::before { display: none; }
+  .bi .en { padding-right: 0; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+  .bi .zh { padding-left: 0; }
+}
+
+/* Data tables */
+.tbl-wrap { overflow-x: auto; margin: 28px 0; }
+table.dt {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  min-width: 900px;
+}
+table.dt th, table.dt td {
+  text-align: right;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.dt th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  border-bottom: 1px solid var(--cyan);
+  background: var(--bg-2);
+  white-space: normal;
+  line-height: 1.35;
+}
+table.dt th.lab, table.dt td.lab {
+  text-align: left;
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-style: italic;
+  color: var(--fg);
+  font-size: 15px;
+  white-space: nowrap;
+}
+table.dt td.lab .ticker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--fg-3);
+  font-style: normal;
+  margin-left: 6px;
+  letter-spacing: 0.06em;
+}
+table.dt td .zh-row {
+  display: block;
+  font-family: 'Noto Serif SC', sans-serif;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--fg-3);
+  margin-top: 1px;
+  text-align: left;
+}
+table.dt td { color: var(--fg-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+table.dt td.hi-good { color: var(--green); font-weight: 600; }
+table.dt td.hi-bad  { color: var(--rose); font-weight: 600; }
+table.dt tr:hover { background: var(--bg-2); }
+table.dt th .zh { display: block; color: var(--fg-3); font-weight: 400; font-size: 9px; margin-top: 2px; letter-spacing: 0.04em; }
+/* Featured Psy row */
+table.dt tr.psy-row {
+  background: rgba(6,182,212,.06);
+  border-bottom: 1px solid var(--cyan);
+}
+table.dt tr.psy-row td.lab {
+  color: var(--cyan);
+  font-weight: 600;
+}
+table.dt tr.psy-row:hover { background: rgba(6,182,212,.10); }
+table.dt tr.psy-row td.lab::after {
+  content: '★';
+  color: var(--cyan);
+  margin-left: 6px;
+  font-style: normal;
+  font-size: 11px;
+}
+
+/* Trilemma triangle */
+.trilemma {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 36px 24px;
+  margin: 32px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+@media (max-width: 720px) { .trilemma { grid-template-columns: 1fr; } }
+.trilemma svg {
+  width: 100%;
+  max-width: 360px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin: 28px 0;
+}
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 22px;
+  border-top: 3px solid var(--cyan);
+  transition: all .2s;
+}
+.card:hover { transform: translateY(-2px); border-color: var(--line-2); }
+.card.violet { border-top-color: var(--violet); }
+.card.green { border-top-color: var(--green); }
+.card.amber { border-top-color: var(--amber); }
+.card.rose { border-top-color: var(--rose); }
+.card .lab {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.card.violet .lab { color: var(--violet); }
+.card.green .lab { color: var(--green); }
+.card.amber .lab { color: var(--amber); }
+.card.rose .lab { color: var(--rose); }
+.card .nm-en {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--fg);
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+.card .nm-zh {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 14px;
+  color: var(--fg-2);
+  margin-bottom: 14px;
+}
+.card .desc-en, .card .desc-zh {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--fg-2);
+  margin-bottom: 12px;
+}
+.card .desc-en { font-family: 'Space Grotesk', sans-serif; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+.card .desc-zh { font-family: 'Noto Sans SC', sans-serif; }
+
+/* Architecture diagram */
+.arch {
+  background: var(--bg-2);
+  border: 1px solid var(--cyan);
+  border-radius: 10px;
+  padding: 24px 18px;
+  margin: 28px 0;
+  overflow-x: auto;
+  box-shadow: 0 0 24px var(--cyan-glow);
+}
+.arch pre {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--fg-2);
+  line-height: 1.6;
+  white-space: pre;
+}
+.arch pre .layer { color: var(--cyan); font-weight: 600; }
+.arch pre .item { color: var(--fg); }
+.arch pre .accent { color: var(--violet); font-weight: 600; }
+
+/* Insight */
+.insight {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  border-radius: 8px;
+  padding: 22px 24px;
+  margin: 28px 0;
+}
+.insight .lab {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.insight .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+@media (max-width: 720px) { .insight .pair { grid-template-columns: 1fr; gap: 14px; } }
+.insight .pair p {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+  font-size: 17px;
+  color: var(--fg);
+  font-style: italic;
+  line-height: 1.55;
+  margin: 0;
+}
+.insight .pair p.zh {
+  font-family: 'Noto Serif SC', serif;
+  font-style: normal;
+}
+
+/* Best-for ranker */
+.best {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px;
+  margin: 32px 0;
+}
+.best-tabs {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.best-tab {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 8px 14px;
+  border-radius: 100px;
+  background: transparent;
+  color: var(--fg-2);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: all .15s;
+  letter-spacing: 0.04em;
+}
+.best-tab:hover { color: var(--fg); }
+.best-tab.active {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: rgba(6,182,212,.08);
+}
+.best-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+@media (max-width: 720px) { .best-list { grid-template-columns: 1fr; } }
+.best-list .b-en, .best-list .b-zh {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--fg-2);
+}
+.best-list .b-zh { font-family: 'Noto Sans SC', sans-serif; }
+.best-list ol {
+  list-style: none;
+  margin: 0;
+  counter-reset: r;
+}
+.best-list ol li {
+  counter-increment: r;
+  padding: 10px 0;
+  border-top: 1px dashed var(--line);
+  display: flex; gap: 12px;
+}
+.best-list ol li:first-child { border-top: none; }
+.best-list ol li::before {
+  content: counter(r, decimal-leading-zero);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--cyan);
+  font-weight: 600;
+  flex-shrink: 0;
+  width: 24px;
+}
+.best-list ol li b { color: var(--fg); margin-right: 6px; font-weight: 600; }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 56px 0 80px;
+  margin-top: 60px;
+  position: relative;
+  z-index: 1;
+}
+.foot-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 28px;
+}
+@media (max-width: 720px) { .foot-pair { grid-template-columns: 1fr; gap: 14px; } }
+.foot-pair p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--fg-2);
+  line-height: 1.6;
+}
+.foot-pair p.zh { font-family: 'Noto Serif SC', serif; font-style: normal; }
+.foot-bottom {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--fg-3);
+  font-family: 'JetBrains Mono', monospace;
+}
+.foot-bottom a { color: var(--cyan); text-decoration: none; }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .6s; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  nav .links { display: none; }
+  .hero { padding: 90px 0 40px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#"><span class="glyph"></span> CHAINS · 区块链性能图谱</a>
+  <div class="links">
+    <a href="#overview">01</a>
+    <a href="#metrics">02</a>
+    <a href="#scalability">03</a>
+    <a href="#consensus">04</a>
+    <a href="#security">05</a>
+    <a href="#ecosystem">06</a>
+    <a href="#realworld">07</a>
+    <a href="#psy" class="psy">PSY ★</a>
+    <a href="#rankings">09</a>
+    <a href="#future">10</a>
+  </div>
+  <button class="ctl" onclick="document.body.classList.toggle('light'); this.textContent=document.body.classList.contains('light')?'☾':'☀'">☀</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="tag"><span class="dot"></span> 11 CHAINS · 10 DIMENSIONS · 1 BILINGUAL ATLAS · 11 链 · 10 维度 · 中英对照</div>
+    <h1>
+      <span class="en">The data behind the chains.</span>
+      <span class="zh">链条背后的数据。</span>
+    </h1>
+    <div class="lede-pair">
+      <div class="l-en">A side-by-side comparison of the eleven blockchain networks that matter most in 2026 — Bitcoin to Solana to Arbitrum to Psy Protocol — across the dimensions you actually care about: TPS, finality, cost, decentralization, ecosystem, and use-case fit. Numbers from public benchmarks; trade-offs stated honestly; no marketing.</div>
+      <div class="l-zh">2026 年最重要的 11 个区块链网络的并排对比——从比特币到 Solana 再到 Arbitrum 与 Psy Protocol——围绕真正重要的维度展开：TPS、最终性、成本、去中心化、生态、用例契合度。数据源自公开基准；权衡如实陈述；不做营销。</div>
+    </div>
+
+    <div class="meta-row">
+      <span>Compiled · <b>April 2026</b></span>
+      <span>Chains · <b>11</b></span>
+      <span>Sections · <b>10</b></span>
+      <span>Featured · <b>Psy Protocol ★</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- 1 OVERVIEW + TRILEMMA -->
+<section class="chap reveal" id="overview">
+  <div class="container">
+    <div class="chap-num">01 · OVERVIEW</div>
+    <h2>The blockchain trilemma <span class="zh">区块链不可能三角</span></h2>
+    <div class="bi">
+      <div class="en">Vitalik Buterin's framing: a blockchain optimizes for at most <strong>two</strong> of <em>scalability</em>, <em>security</em>, and <em>decentralization</em>. The third sags. Every protocol architecture is, fundamentally, a particular choice of which axis to surrender. Modular blockchains, ZK proofs, and parallel execution all attempt to bend this triangle — none have eliminated it.</div>
+      <div class="zh">Vitalik Buterin 的框架：一条区块链最多只能在<em>可扩展性</em>、<em>安全性</em>、<em>去中心化</em>三者中优化<strong>两项</strong>。第三项必然下沉。每一个协议架构本质上都是「放弃哪个轴」的特定选择。模块化区块链、ZK 证明、并行执行都试图弯折这个三角——但没有一个消除它。</div>
+    </div>
+
+    <div class="trilemma">
+      <svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0" stop-color="#06b6d4" stop-opacity="0.3"/>
+            <stop offset="1" stop-color="#8b5cf6" stop-opacity="0.3"/>
+          </linearGradient>
+        </defs>
+        <polygon points="180,30 320,260 40,260" fill="url(#g1)" stroke="#06b6d4" stroke-width="1.5"/>
+        <text x="180" y="20" fill="#06b6d4" font-size="14" font-weight="600" text-anchor="middle" font-family="JetBrains Mono">SCALABILITY</text>
+        <text x="180" y="36" fill="#aeb6c2" font-size="10" text-anchor="middle" font-family="Noto Sans SC">可扩展性</text>
+        <text x="40" y="280" fill="#8b5cf6" font-size="14" font-weight="600" text-anchor="middle" font-family="JetBrains Mono">SECURITY</text>
+        <text x="40" y="296" fill="#aeb6c2" font-size="10" text-anchor="middle" font-family="Noto Sans SC">安全性</text>
+        <text x="320" y="280" fill="#84cc16" font-size="14" font-weight="600" text-anchor="middle" font-family="JetBrains Mono">DECENTRALIZED</text>
+        <text x="320" y="296" fill="#aeb6c2" font-size="10" text-anchor="middle" font-family="Noto Sans SC">去中心化</text>
+        <circle cx="60" cy="240" r="5" fill="#fbbf24"/>
+        <text x="60" y="232" fill="#fbbf24" font-size="9" text-anchor="middle" font-family="JetBrains Mono">BTC</text>
+        <circle cx="100" cy="220" r="5" fill="#fbbf24"/>
+        <text x="100" y="212" fill="#fbbf24" font-size="9" text-anchor="middle" font-family="JetBrains Mono">ETH</text>
+        <circle cx="270" cy="80" r="5" fill="#fb7185"/>
+        <text x="270" y="72" fill="#fb7185" font-size="9" text-anchor="middle" font-family="JetBrains Mono">SOL</text>
+        <circle cx="200" cy="120" r="5" fill="#fb7185"/>
+        <text x="200" y="112" fill="#fb7185" font-size="9" text-anchor="middle" font-family="JetBrains Mono">AVAX</text>
+        <circle cx="160" cy="180" r="6" fill="#06b6d4" stroke="#06b6d4" stroke-width="2"/>
+        <text x="160" y="172" fill="#06b6d4" font-size="9" text-anchor="middle" font-family="JetBrains Mono" font-weight="700">PSY ★</text>
+      </svg>
+      <div>
+        <div class="bi" style="margin: 0;">
+          <div class="en">Where each chain sits is a function of its design priorities. Bitcoin and Ethereum sit near the security/decentralization edge — slow but unshakable. Solana sits near scalability/security — extremely fast but with concentrated validators. <strong>Psy Protocol's design intent is the unusual interior point</strong>: pull the triangle toward the middle by using recursive ZK proofs to absorb the scalability tradeoff while preserving security.</div>
+          <div class="zh">每条链的位置是其设计优先级的函数。比特币与以太坊位于安全/去中心化边缘——缓慢但不可撼动。Solana 位于可扩展性/安全边——极快但验证者集中。<strong>Psy Protocol 的设计意图是那个不寻常的内部点</strong>：通过递归 ZK 证明吸收可扩展性的代价，同时保留安全性，把三角向中央拉拢。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 PERFORMANCE METRICS -->
+<section class="chap reveal" id="metrics">
+  <div class="container">
+    <div class="chap-num">02 · PERFORMANCE METRICS</div>
+    <h2>Throughput, finality, cost <span class="zh">吞吐 · 最终性 · 成本</span></h2>
+    <div class="bi">
+      <div class="en">Numbers below are sustained mainnet performance under normal load (April 2026). "TPS" is sustained, not theoretical peaks. Finality is time to economic finality. Block time is average new-block interval. Fees are typical median for a simple transfer.</div>
+      <div class="zh">下表数据为正常负载下的主网持续表现（2026 年 4 月）。「TPS」为持续值，非理论峰值。最终性为达到经济性最终的时间。出块时间为平均新块间隔。手续费为简单转账的典型中位数。</div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="dt">
+        <thead>
+          <tr>
+            <th class="lab">Chain<span class="zh">链</span></th>
+            <th>TPS<br>(sustained)<span class="zh">每秒交易</span></th>
+            <th>Block Time<span class="zh">出块</span></th>
+            <th>Finality<span class="zh">最终性</span></th>
+            <th>Fee (USD)<span class="zh">手续费</span></th>
+            <th>Layer<span class="zh">层级</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="lab">Bitcoin <span class="ticker">BTC</span><span class="zh-row">比特币</span></td><td>7</td><td>10 min</td><td>~60 min</td><td>$1–30</td><td>L1</td></tr>
+          <tr><td class="lab">Ethereum <span class="ticker">ETH</span><span class="zh-row">以太坊</span></td><td>15–30</td><td>12 s</td><td>~13 min</td><td>$0.5–10</td><td>L1</td></tr>
+          <tr><td class="lab">Solana <span class="ticker">SOL</span><span class="zh-row">索拉纳</span></td><td class="hi-good">2,000–5,000</td><td class="hi-good">400 ms</td><td class="hi-good">~13 s</td><td class="hi-good">&lt;$0.01</td><td>L1</td></tr>
+          <tr><td class="lab">Avalanche <span class="ticker">AVAX</span><span class="zh-row">雪崩</span></td><td>~1,000</td><td>~2 s</td><td class="hi-good">~1 s</td><td>~$0.05</td><td>L1</td></tr>
+          <tr><td class="lab">Polkadot <span class="ticker">DOT</span><span class="zh-row">波卡</span></td><td>~1,000 (relay+paras)</td><td>6 s</td><td>~60 s</td><td>~$0.01</td><td>L0/L1</td></tr>
+          <tr><td class="lab">Cosmos Hub <span class="ticker">ATOM</span><span class="zh-row">Cosmos</span></td><td>~10,000 (IBC)</td><td>~6 s</td><td class="hi-good">instant (BFT)</td><td>&lt;$0.01</td><td>L1 + IBC</td></tr>
+          <tr><td class="lab">BNB Smart Chain <span class="ticker">BSC</span><span class="zh-row">币安智能链</span></td><td>100–300</td><td>3 s</td><td>~75 s</td><td>~$0.10</td><td>L1</td></tr>
+          <tr><td class="lab">Arbitrum <span class="ticker">ARB</span><span class="zh-row">Arbitrum</span></td><td>~4,000 (rollup)</td><td>250 ms</td><td class="hi-bad">7 days (challenge)</td><td>~$0.10</td><td>L2 (Optimistic)</td></tr>
+          <tr><td class="lab">Optimism <span class="ticker">OP</span><span class="zh-row">Optimism</span></td><td>~2,000</td><td>2 s</td><td class="hi-bad">7 days (challenge)</td><td>~$0.05</td><td>L2 (Optimistic)</td></tr>
+          <tr><td class="lab">Polygon PoS / zkEVM<span class="zh-row">Polygon</span></td><td>500–7,000</td><td>2 s</td><td>~5 min (PoS)</td><td>~$0.01</td><td>Sidechain + L2</td></tr>
+          <tr class="psy-row"><td class="lab">Psy Protocol <span class="ticker">PSY</span><span class="zh-row">Psy 协议</span></td><td class="hi-good">target millions (sharded)</td><td class="hi-good">sub-second</td><td class="hi-good">~seconds (recursive ZK)</td><td class="hi-good">sub-cent (design)</td><td>L1 (privacy + ZK)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight">
+      <div class="lab">Reads from the table · 可由表读出</div>
+      <div class="pair">
+        <p>Solana wins on raw L1 throughput and Cosmos wins on instant BFT finality. Bitcoin and Ethereum trade speed for the longest-validated security base. Optimistic rollups have the worst <em>actual</em> finality (7-day challenge window) — most users never feel it because exchanges front the liquidity. Psy's sustained-mainnet numbers are still being validated.</p>
+        <p class="zh">Solana 在 L1 原生吞吐上胜出，Cosmos 在即时 BFT 最终性上胜出。比特币与以太坊以速度换取经过最长验证的安全基础。乐观式卷叠的<em>实际</em>最终性最差（7 天挑战期）——多数用户感受不到，因为交易所垫付了流动性。Psy 的持续主网数据仍在验证中。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 SCALABILITY -->
+<section class="chap reveal" id="scalability">
+  <div class="container">
+    <div class="chap-num">03 · SCALABILITY ARCHITECTURE</div>
+    <h2>Five paths to throughput <span class="zh">通往吞吐的五条路径</span></h2>
+    <div class="cards">
+      <div class="card">
+        <div class="lab">Path 01</div>
+        <div class="nm-en"><em>Bigger blocks</em></div>
+        <div class="nm-zh">扩大区块</div>
+        <div class="desc-en">Solana, BSC, EOS. Just push more transactions per block. Ceiling: validator hardware costs grow until small operators are priced out — centralization creep.</div>
+        <div class="desc-zh">Solana、BSC、EOS。每个块塞更多交易。上限：验证者硬件成本攀升，小运营商出局——中心化滑坡。</div>
+      </div>
+      <div class="card violet">
+        <div class="lab">Path 02</div>
+        <div class="nm-en"><em>Optimistic rollups</em></div>
+        <div class="nm-zh">乐观式卷叠</div>
+        <div class="desc-en">Arbitrum, Optimism. Assume transactions are valid; allow challenges within a 7-day window. Cheap and EVM-compatible. Trade-off: long withdrawal periods.</div>
+        <div class="desc-zh">Arbitrum、Optimism。假设交易合法；允许 7 天挑战期。便宜且兼容 EVM。代价：提现周期长。</div>
+      </div>
+      <div class="card green">
+        <div class="lab">Path 03</div>
+        <div class="nm-en"><em>ZK rollups</em></div>
+        <div class="nm-zh">ZK 卷叠</div>
+        <div class="desc-en">Polygon zkEVM, Scroll, zkSync, Linea. Cryptographic proof of validity per batch. Fast finality, no trust assumption. Trade-off: prover hardware cost.</div>
+        <div class="desc-zh">Polygon zkEVM、Scroll、zkSync、Linea。每批次密码学有效性证明。最终性快、无信任假设。代价：证明器硬件成本。</div>
+      </div>
+      <div class="card amber">
+        <div class="lab">Path 04</div>
+        <div class="nm-en"><em>Sharding</em></div>
+        <div class="nm-zh">分片</div>
+        <div class="desc-en">Ethereum (data sharding), Polkadot (parachains), Cosmos (IBC zones), Near. Split state across many shards; aggregate via cross-shard messaging.</div>
+        <div class="desc-zh">以太坊（数据分片）、Polkadot（平行链）、Cosmos（IBC 域）、Near。状态分散在多分片间；通过跨分片消息聚合。</div>
+      </div>
+      <div class="card rose">
+        <div class="lab">Path 05</div>
+        <div class="nm-en"><em>Modular + recursive ZK</em></div>
+        <div class="nm-zh">模块化 + 递归 ZK</div>
+        <div class="desc-en">Psy Protocol, Polygon Miden, Mina. Sharded execution, recursive proofs aggregate state, browser-side proving. Trade-off: still in validation.</div>
+        <div class="desc-zh">Psy Protocol、Polygon Miden、Mina。分片执行、递归证明聚合状态、浏览器端证明。代价：仍在验证阶段。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 CONSENSUS -->
+<section class="chap reveal" id="consensus">
+  <div class="container">
+    <div class="chap-num">04 · CONSENSUS</div>
+    <h2>How chains agree on truth <span class="zh">链如何就「真相」达成一致</span></h2>
+    <div class="tbl-wrap">
+      <table class="dt">
+        <thead>
+          <tr>
+            <th class="lab">Chain<span class="zh">链</span></th>
+            <th>Consensus<span class="zh">共识</span></th>
+            <th>Validators<span class="zh">验证者</span></th>
+            <th>Energy<span class="zh">能耗</span></th>
+            <th>Stake to attack<span class="zh">攻击门槛</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="lab">Bitcoin<span class="zh-row">比特币</span></td><td>PoW</td><td>~17,000 nodes</td><td class="hi-bad">~150 TWh/yr</td><td>>50% hash power</td></tr>
+          <tr><td class="lab">Ethereum<span class="zh-row">以太坊</span></td><td>PoS (Casper FFG)</td><td>~1,000,000 validators</td><td class="hi-good">~0.01 TWh/yr</td><td class="hi-good">~$80B+ ETH</td></tr>
+          <tr><td class="lab">Solana<span class="zh-row">Solana</span></td><td>PoH + PoS</td><td>~1,500 validators</td><td>~0.005 TWh/yr</td><td>~$25B SOL</td></tr>
+          <tr><td class="lab">Avalanche<span class="zh-row">雪崩</span></td><td>Snow / Avalanche</td><td>~1,200 validators</td><td>low</td><td>~$8B AVAX</td></tr>
+          <tr><td class="lab">Polkadot<span class="zh-row">波卡</span></td><td>NPoS + GRANDPA</td><td>297 active validators</td><td>low</td><td>~$5B DOT</td></tr>
+          <tr><td class="lab">Cosmos<span class="zh-row">Cosmos</span></td><td>Tendermint BFT</td><td>180 validators (Hub)</td><td>low</td><td>~$2B ATOM</td></tr>
+          <tr><td class="lab">BSC<span class="zh-row">BSC</span></td><td>PoSA</td><td class="hi-bad">21 validators</td><td>low</td><td>~$10B BNB</td></tr>
+          <tr><td class="lab">Arbitrum<span class="zh-row">Arbitrum</span></td><td>Inherits ETH</td><td>1 sequencer (centralized)</td><td>low</td><td>(via Ethereum)</td></tr>
+          <tr><td class="lab">Optimism<span class="zh-row">Optimism</span></td><td>Inherits ETH</td><td>1 sequencer (centralized)</td><td>low</td><td>(via Ethereum)</td></tr>
+          <tr><td class="lab">Polygon<span class="zh-row">Polygon</span></td><td>PoS (sidechain)</td><td>~100 validators</td><td>low</td><td>~$3B POL</td></tr>
+          <tr class="psy-row"><td class="lab">Psy Protocol<span class="zh-row">Psy 协议</span></td><td>Coordinator + Realm shards + workers (recursive ZK)</td><td>(active dev)</td><td>low</td><td>(active dev)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 5 SECURITY -->
+<section class="chap reveal" id="security">
+  <div class="container">
+    <div class="chap-num">05 · SECURITY &amp; DECENTRALIZATION</div>
+    <h2>Where the trust actually lives <span class="zh">信任究竟存在何处</span></h2>
+    <div class="bi">
+      <div class="en">Decentralization is not a single number. It has three sub-axes: <strong>node count</strong> (how many run the software), <strong>geographic spread</strong> (jurisdictional diversity), and <strong>client diversity</strong> (multiple independent implementations). Bitcoin and Ethereum lead on all three. Most "fast" L1s lead on raw TPS but often have only one client implementation — a bug in that client is a bug in the whole chain.</div>
+      <div class="zh">去中心化不是单一数字。它有三个子轴：<strong>节点数量</strong>（运行软件的数量）、<strong>地理分布</strong>（司法管辖多样性）、<strong>客户端多样性</strong>（多个独立实现）。比特币与以太坊在三轴上均领先。多数「快速」L1 在原始 TPS 上领先，但往往只有一个客户端实现——该客户端的 bug 即整链的 bug。</div>
+    </div>
+    <div class="insight">
+      <div class="lab">The hidden risk · 隐性风险</div>
+      <div class="pair">
+        <p>The 2024 Solana outage was a software bug in its single client implementation. The same risk applies to most "fast" L1s. Ethereum's diversity (Geth, Nethermind, Besu, Erigon, Reth) is a security feature, not just decentralization theater.</p>
+        <p class="zh">2024 年 Solana 宕机是其唯一客户端实现的软件 bug 所致。多数「快」L1 都面临同样风险。以太坊的客户端多样性（Geth、Nethermind、Besu、Erigon、Reth）是真正的安全特性，并非「去中心化作秀」。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ECOSYSTEM -->
+<section class="chap reveal" id="ecosystem">
+  <div class="container">
+    <div class="chap-num">06 · DEVELOPER &amp; ECOSYSTEM</div>
+    <h2>Where the builders are <span class="zh">建设者们在哪里</span></h2>
+    <div class="tbl-wrap">
+      <table class="dt">
+        <thead>
+          <tr>
+            <th class="lab">Chain<span class="zh">链</span></th>
+            <th>Active Devs/mo<span class="zh">月活开发者</span></th>
+            <th>Smart Contract<span class="zh">智能合约</span></th>
+            <th>TVL (B$)<span class="zh">锁仓量</span></th>
+            <th>Tooling<span class="zh">工具链</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="lab">Ethereum<span class="zh-row">以太坊</span></td><td class="hi-good">~6,500</td><td>EVM (Solidity, Vyper)</td><td class="hi-good">~$70B</td><td>Best-in-class (Foundry, Hardhat)</td></tr>
+          <tr><td class="lab">Solana<span class="zh-row">Solana</span></td><td>~2,200</td><td>Sealevel (Rust, Anchor)</td><td>~$10B</td><td>Mature (Anchor framework)</td></tr>
+          <tr><td class="lab">Polygon (all)<span class="zh-row">Polygon</span></td><td>~1,800</td><td>EVM</td><td>~$1.5B</td><td>EVM-mature</td></tr>
+          <tr><td class="lab">Arbitrum + Optimism<span class="zh-row">Arbitrum/Optimism</span></td><td>~1,500</td><td>EVM</td><td>~$25B (combined)</td><td>EVM-mature</td></tr>
+          <tr><td class="lab">Cosmos<span class="zh-row">Cosmos</span></td><td>~1,100</td><td>CosmWasm (Rust) + custom</td><td>~$1B</td><td>Mature (Cosmos SDK)</td></tr>
+          <tr><td class="lab">Bitcoin<span class="zh-row">比特币</span></td><td>~900</td><td>Script + Taproot + Ordinals</td><td>n/a</td><td>Limited but stabilizing</td></tr>
+          <tr><td class="lab">Avalanche<span class="zh-row">雪崩</span></td><td>~600</td><td>EVM (subnets)</td><td>~$1B</td><td>EVM-mature</td></tr>
+          <tr><td class="lab">Polkadot<span class="zh-row">波卡</span></td><td>~500</td><td>Substrate (Rust)</td><td>~$300M</td><td>Strong but learning curve</td></tr>
+          <tr><td class="lab">BSC<span class="zh-row">BSC</span></td><td>~400</td><td>EVM</td><td>~$3B</td><td>EVM-mature</td></tr>
+          <tr class="psy-row"><td class="lab">Psy Protocol<span class="zh-row">Psy 协议</span></td><td>(early)</td><td>Psy-lang + dargo CLI</td><td>(active dev)</td><td>Custom toolchain (psyup, psy-compiler, LSP)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 7 REAL WORLD -->
+<section class="chap reveal" id="realworld">
+  <div class="container">
+    <div class="chap-num">07 · REAL-WORLD USAGE</div>
+    <h2>Where each chain wins in production <span class="zh">每条链在生产环境胜在哪里</span></h2>
+    <div class="cards">
+      <div class="card amber"><div class="lab">DeFi</div><div class="nm-en"><em>Ethereum + L2s</em></div><div class="nm-zh">以太坊 + L2</div><div class="desc-en">~$70B TVL; Uniswap, Aave, Curve, Lido. Liquidity moat is decisive — most institutional flows still anchor here.</div><div class="desc-zh">约 700 亿美元 TVL；Uniswap、Aave、Curve、Lido。流动性护城河是决定性的——多数机构资金仍锚定于此。</div></div>
+      <div class="card amber"><div class="lab">High-Frequency</div><div class="nm-en"><em>Solana</em></div><div class="nm-zh">Solana</div><div class="desc-en">DEX aggregators (Jupiter), perpetual exchanges (Drift, Hyperliquid), order-book DEXs. The only L1 where MEV bots and CEX-like UX coexist on-chain.</div><div class="desc-zh">DEX 聚合器（Jupiter）、永续合约交易所（Drift、Hyperliquid）、订单簿 DEX。唯一一条 MEV 机器人与中心化交易所体验在链上共存的 L1。</div></div>
+      <div class="card violet"><div class="lab">Store of Value</div><div class="nm-en"><em>Bitcoin</em></div><div class="nm-zh">比特币</div><div class="desc-en">Slow but unkillable. Used by sovereigns, treasuries, and individual cold storage. Performance not the point — uptime since 2009 is.</div><div class="desc-zh">缓慢但无法被消灭。被主权国家、企业财库、个人冷存储所用。性能不是重点——从 2009 至今的不间断运行才是。</div></div>
+      <div class="card green"><div class="lab">Cross-chain</div><div class="nm-en"><em>Cosmos + Polkadot</em></div><div class="nm-zh">Cosmos + Polkadot</div><div class="desc-en">IBC and XCM let independent chains exchange value and messages without a central bridge. Slower than centralized bridges; far safer.</div><div class="desc-zh">IBC 与 XCM 让独立链在无中心桥的情况下交换价值与信息。比中心化桥慢；远比之安全。</div></div>
+      <div class="card rose"><div class="lab">Cheap Tx</div><div class="nm-en"><em>BSC + Polygon</em></div><div class="nm-zh">BSC + Polygon</div><div class="desc-en">Sub-cent transactions, EVM-compatible. Heavily used in emerging-market consumer apps (gaming, micropayments). Trade-off: validator concentration.</div><div class="desc-zh">亚分钱级交易、EVM 兼容。在新兴市场消费应用（游戏、微支付）中重度使用。代价：验证者集中。</div></div>
+      <div class="card"><div class="lab">Privacy</div><div class="nm-en"><em>Psy Protocol + Aztec + Zcash</em></div><div class="nm-zh">Psy + Aztec + Zcash</div><div class="desc-en">Native ZK privacy at protocol level. Different bets: Zcash on shielded payments, Aztec on private smart contracts, Psy on privacy + scale.</div><div class="desc-zh">协议层原生 ZK 隐私。不同押注：Zcash 押屏蔽支付，Aztec 押隐私智能合约，Psy 押隐私 + 规模。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 PSY DEEP DIVE -->
+<section class="chap psy reveal" id="psy">
+  <div class="container">
+    <div class="chap-num">★ 08 · PSY PROTOCOL DEEP DIVE</div>
+    <h2>Psy Protocol — privacy at the scale of millions <span class="zh">Psy 协议——百万用户级隐私链</span></h2>
+    <div class="bi">
+      <div class="en">Psy Protocol is a ZK-native independent blockchain designed for private, scalable settlement at consumer scale. Unlike most "ZK chains" (which are rollups posting to Ethereum), Psy is its own L1 with sharded execution and recursive Plonky2 proofs. The design intent: take the unusual interior point of the trilemma — pull all three axes toward the middle, sacrificing none entirely.</div>
+      <div class="zh">Psy 协议是一条 ZK 原生的独立区块链，针对消费级规模的隐私可扩展结算而设计。与多数「ZK 链」（实为发布到以太坊的卷叠）不同，Psy 是独立的 L1，具备分片执行与递归 Plonky2 证明。设计意图：占据不可能三角中那个不寻常的内部点——把三轴向中央拉拢，不彻底放弃任何一个。</div>
+    </div>
+
+    <div class="arch">
+<pre><span class="layer">┌──────────── PSY PROTOCOL ARCHITECTURE ────────────────────┐</span>
+                  ╔══════════════════════════════╗
+                  ║      <span class="item">USER LAYER</span>              ║   <span class="accent">browser-side proving</span>
+                  ║   wallet · web IDE · dApps   ║   <span class="accent">(WebGPU + WASM)</span>
+                  ╚══════════════════════════════╝
+                              │
+                              <span class="accent">▼</span>  user submits proof, not raw tx
+                  ╔══════════════════════════════╗
+                  ║      <span class="item">SDK · COMPILER</span>          ║   psy-sdk · psy-compiler
+                  ║   psy-lang → ZK circuits     ║   dargo CLI
+                  ╚══════════════════════════════╝
+                              │
+              ┌───────────────┼───────────────┐
+              <span class="accent">▼</span>               <span class="accent">▼</span>               <span class="accent">▼</span>
+        ╔════════════╗  ╔════════════╗  ╔════════════╗
+        ║  <span class="item">Realm 0</span>   ║  ║  <span class="item">Realm 1</span>   ║  ║   ...127   ║   <span class="accent">128+ shards</span>
+        ║  shard     ║  ║  shard     ║  ║   shards   ║
+        ╚═════╤══════╝  ╚═════╤══════╝  ╚═════╤══════╝
+              │                │                │
+              └────────────────┼────────────────┘
+                              <span class="accent">▼</span>
+                  ╔══════════════════════════════╗
+                  ║   <span class="item">COORDINATOR + WORKERS</span>     ║   recursive Plonky2 aggregates
+                  ║   GUTA pipeline              ║   all shard state into one
+                  ║   (Gather-Update-Test-Agg)   ║   global proof per epoch
+                  ╚══════════════════════════════╝
+                              │
+                              <span class="accent">▼</span>
+                  ╔══════════════════════════════╗
+                  ║     <span class="item">CROSS-CHAIN BRIDGES</span>     ║   ZK light clients to
+                  ║   Doge · Solana · Eth        ║   external L1s
+                  ╚══════════════════════════════╝
+
+  <span class="accent">Privacy:</span> shielded by default · UTXO + Poseidon commitments
+  <span class="accent">Scale:</span>   sharded execution · 128+ realms run in parallel
+  <span class="accent">Trust:</span>   recursive ZK proof verifies the entire global state transition
+<span class="layer">└────────────────────────────────────────────────────────────┘</span></pre>
+    </div>
+
+    <div class="bi">
+      <div class="en">Three properties make this combination unusual:</div>
+      <div class="zh">三个属性让这个组合独特：</div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="lab">Property 01 · Recursive ZK</div>
+        <div class="nm-en"><em>Same proof system spans all layers</em></div>
+        <div class="nm-zh">同一套证明系统贯穿所有层</div>
+        <div class="desc-en">Plonky2 aggregates shard proofs into one global proof per epoch. Verification cost stays roughly constant as throughput scales.</div>
+        <div class="desc-zh">Plonky2 把分片证明聚合为每个时代的单一全局证明。验证成本随吞吐增长基本保持恒定。</div>
+      </div>
+      <div class="card">
+        <div class="lab">Property 02 · Browser proving</div>
+        <div class="nm-en"><em>Users hold both keys and compute</em></div>
+        <div class="nm-zh">用户同时持有密钥与算力</div>
+        <div class="desc-en">WebGPU/Metal-accelerated Plonky2 means a user generates their own proof in-browser before submitting. No trusted prover, no 3rd-party leak surface.</div>
+        <div class="desc-zh">借助 WebGPU/Metal 加速的 Plonky2，用户可在浏览器内生成自身证明再提交。无可信证明器、无第三方泄漏面。</div>
+      </div>
+      <div class="card">
+        <div class="lab">Property 03 · ZK light clients</div>
+        <div class="nm-en"><em>Native bridges to BTC, DOGE, SOL, ETH</em></div>
+        <div class="nm-zh">通往 BTC、DOGE、SOL、ETH 的原生桥</div>
+        <div class="desc-en">Cross-chain proofs verified inside Psy's circuits — no multisig custodians, no bridge-hack risk. Closest peers: Wormhole + IBC, but with cryptographic rather than economic guarantees.</div>
+        <div class="desc-zh">跨链证明在 Psy 电路内验证——无多签托管、无桥被盗风险。最接近的对照：Wormhole + IBC，但提供密码学而非经济保证。</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;margin:36px 0 14px;color:var(--fg);">Psy vs Ethereum vs Solana <span style="font-family:'Noto Serif SC',serif;font-style:normal;font-size:16px;color:var(--fg-2);margin-left:12px;font-weight:400;">三方深度对比</span></h3>
+    <div class="tbl-wrap">
+      <table class="dt">
+        <thead>
+          <tr>
+            <th class="lab">Dimension<span class="zh">维度</span></th>
+            <th>Ethereum</th>
+            <th>Solana</th>
+            <th>Psy ★</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="lab">Privacy<span class="zh-row">隐私</span></td><td>None (transparent ledger)</td><td>None</td><td class="hi-good">Native (shielded by default)</td></tr>
+          <tr><td class="lab">TPS (sustained)<span class="zh-row">持续 TPS</span></td><td>15–30</td><td class="hi-good">2,000–5,000</td><td class="hi-good">target millions (sharded)</td></tr>
+          <tr><td class="lab">Finality<span class="zh-row">最终性</span></td><td>~13 min</td><td class="hi-good">~13 s</td><td class="hi-good">~seconds</td></tr>
+          <tr><td class="lab">Decentralization<span class="zh-row">去中心化</span></td><td class="hi-good">~1M validators · 5+ clients</td><td>~1.5K validators · 1 client</td><td>(active dev)</td></tr>
+          <tr><td class="lab">Cross-chain<span class="zh-row">跨链</span></td><td>via bridges (custodial risk)</td><td>via Wormhole</td><td class="hi-good">native ZK light clients</td></tr>
+          <tr><td class="lab">Smart contracts<span class="zh-row">智能合约</span></td><td>EVM (Solidity)</td><td>Sealevel (Rust)</td><td>Psy-lang (compiles to ZK circuits)</td></tr>
+          <tr><td class="lab">Maturity<span class="zh-row">成熟度</span></td><td class="hi-good">Mainnet 2015 · battle-tested</td><td>Mainnet 2020</td><td>Active development</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight" style="border-left-color: var(--cyan); box-shadow: 0 0 24px var(--cyan-glow);">
+      <div class="lab">Honest take · 诚实评价</div>
+      <div class="pair">
+        <p>Psy Protocol is in active development; the numbers above are design targets, not measured mainnet sustained throughput. Ethereum's moat is liquidity + battle-tested security. Solana's is speed + ecosystem. Psy's bet is that "privacy + scale + trustless cross-chain" becomes the requirement once AI agents transact at consumer scale — and that no other chain will be ready when it does.</p>
+        <p class="zh">Psy 协议仍在活跃开发中；以上数字为设计目标，非测得的主网持续吞吐。以太坊的护城河是流动性 + 经久验证的安全。Solana 的是速度 + 生态。Psy 的押注是：当 AI 智能体以消费级规模交易时，「隐私 + 规模 + 去信任跨链」将成为必需——而届时没有其它链准备好。</p>
+      </div>
+    </div>
+
+    <div class="bi">
+      <div class="en">Public open-source code at <strong><a style="color:var(--cyan);text-decoration:none;border-bottom:1px dashed var(--cyan);" href="https://github.com/PsyProtocol">github.com/PsyProtocol</a></strong> + <strong><a style="color:var(--cyan);text-decoration:none;border-bottom:1px dashed var(--cyan);" href="https://github.com/QEDProtocol">github.com/QEDProtocol</a></strong>. Sibling guide at <strong><a style="color:var(--cyan);text-decoration:none;border-bottom:1px dashed var(--cyan);" href="https://psy.psyverse.fun">psy.psyverse.fun</a></strong>.</div>
+      <div class="zh">公开开源代码位于 <strong><a style="color:var(--cyan);text-decoration:none;border-bottom:1px dashed var(--cyan);" href="https://github.com/PsyProtocol">github.com/PsyProtocol</a></strong> 与 <strong><a style="color:var(--cyan);text-decoration:none;border-bottom:1px dashed var(--cyan);" href="https://github.com/QEDProtocol">github.com/QEDProtocol</a></strong>。姊妹指南位于 <strong><a style="color:var(--cyan);text-decoration:none;border-bottom:1px dashed var(--cyan);" href="https://psy.psyverse.fun">psy.psyverse.fun</a></strong>。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 RANKINGS / BEST FOR -->
+<section class="chap reveal" id="rankings">
+  <div class="container">
+    <div class="chap-num">09 · BEST CHAIN, BY USE CASE</div>
+    <h2>What you optimize for changes the answer <span class="zh">优化目标决定答案</span></h2>
+
+    <div class="best">
+      <div class="best-tabs" id="best-tabs">
+        <button class="best-tab active" data-key="tps">Highest TPS · 吞吐</button>
+        <button class="best-tab" data-key="cost">Lowest Cost · 最低成本</button>
+        <button class="best-tab" data-key="decent">Most Decentralized · 最去中心化</button>
+        <button class="best-tab" data-key="privacy">Privacy · 隐私</button>
+        <button class="best-tab" data-key="composite">Best Overall · 综合</button>
+      </div>
+      <div class="best-list" id="best-list"></div>
+    </div>
+
+    <div class="insight">
+      <div class="lab">Caveat · 警示</div>
+      <div class="pair">
+        <p>"Best chain" is a category error. The best chain depends on what you're building. A high-frequency DEX wants Solana; a sovereign treasury wants Bitcoin; an AI-agent payment rail wants something that doesn't exist yet — which is exactly what Psy is trying to be.</p>
+        <p class="zh">「最佳链」是一种类别错误。最佳链取决于你在构建什么。高频 DEX 要 Solana；主权财库要比特币；AI 智能体支付通道要某种尚不存在之物——这正是 Psy 试图成为的。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 FUTURE -->
+<section class="chap reveal" id="future">
+  <div class="container">
+    <div class="chap-num">10 · FUTURE OF PERFORMANCE</div>
+    <h2>What changes in the next 5 years <span class="zh">未来 5 年中变化的将是什么</span></h2>
+    <div class="cards">
+      <div class="card violet">
+        <div class="lab">Trend 01</div>
+        <div class="nm-en"><em>Modular wins</em></div>
+        <div class="nm-zh">模块化胜出</div>
+        <div class="desc-en">Execution, settlement, data availability, consensus split into separate networks (Celestia, EigenLayer, Espresso). Monolithic L1s lose ground to modular stacks composing best-of-breed components.</div>
+        <div class="desc-zh">执行、结算、数据可用性、共识被拆分为独立网络（Celestia、EigenLayer、Espresso）。整体式 L1 让位于由各自最强组件组成的模块化栈。</div>
+      </div>
+      <div class="card green">
+        <div class="lab">Trend 02</div>
+        <div class="nm-en"><em>ZK takes over verification</em></div>
+        <div class="nm-zh">ZK 接管验证</div>
+        <div class="desc-en">Plonky2 → Plonky3 → STIR. Recursive proofs make verification cost constant regardless of computation size. By 2030, "trust this chain" is replaced by "verify this proof on your phone."</div>
+        <div class="desc-zh">Plonky2 → Plonky3 → STIR。递归证明使验证成本与计算规模无关。到 2030 年，「信任这条链」被「在你手机上验证此证明」取代。</div>
+      </div>
+      <div class="card amber">
+        <div class="lab">Trend 03</div>
+        <div class="nm-en"><em>Hardware acceleration</em></div>
+        <div class="nm-zh">硬件加速</div>
+        <div class="desc-en">FPGA + GPU + custom ASICs for ZK proving. Cost per proof drops 100×-1000× by 2028. Browser proving (WebGPU/Metal) becomes the default for client-side privacy.</div>
+        <div class="desc-zh">FPGA + GPU + 自研 ASIC 用于 ZK 证明。到 2028 年每证明成本降低 100-1000 倍。浏览器证明（WebGPU/Metal）成为客户端隐私的默认方式。</div>
+      </div>
+      <div class="card rose">
+        <div class="lab">Trend 04</div>
+        <div class="nm-en"><em>Agent-driven volume</em></div>
+        <div class="nm-zh">智能体驱动的体量</div>
+        <div class="desc-en">When AI agents transact at machine speed, throughput requirements jump 100-1000×. Sub-cent settlement and sub-second finality become hard requirements, not nice-to-haves. This is the regime Psy is designed for.</div>
+        <div class="desc-zh">当 AI 智能体以机器速度交易时，吞吐需求跃升 100-1000 倍。亚分钱级结算与亚秒级最终性从「nice-to-have」变为硬性要求。这正是 Psy 所设计的状态。</div>
+      </div>
+      <div class="card">
+        <div class="lab">Trend 05</div>
+        <div class="nm-en"><em>Privacy as default</em></div>
+        <div class="nm-zh">隐私作为默认</div>
+        <div class="desc-en">Regulatory frameworks (MiCA, US Treasury) push for selective-disclosure rather than transparent ledgers. Privacy chains gain compliance advantages — provided they ship the disclosure tooling.</div>
+        <div class="desc-zh">监管框架（MiCA、美财政部）推动选择性披露而非透明账本。隐私链取得合规优势——前提是其交付披露工具链。</div>
+      </div>
+      <div class="card violet">
+        <div class="lab">Trend 06</div>
+        <div class="nm-en"><em>L2 consolidation</em></div>
+        <div class="nm-zh">L2 整合</div>
+        <div class="desc-en">~50 EVM L2s today. By 2028: 5-10 dominant. The rest die or merge. Aggregation layers (AggLayer, Polygon CDK) become the practical user interface; chain identity becomes invisible to end-users.</div>
+        <div class="desc-zh">如今约 50 条 EVM L2。到 2028：仅 5-10 条主导。其余消亡或合并。聚合层（AggLayer、Polygon CDK）成为实际用户界面；链身份对终端用户不可见。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-pair">
+      <p>An independent, bilingual data atlas of blockchain performance. Numbers from public benchmarks (Chainspect, L2Beat, Electric Capital Developer Report 2025, Messari, project documentation). Psy Protocol section uses public claims from its open-source repos; trade-offs stated honestly.</p>
+      <p class="zh">关于区块链性能的独立双语数据图谱。数据来自公开基准（Chainspect、L2Beat、Electric Capital 2025 年开发者报告、Messari、项目文档）。Psy 协议章节使用其开源仓库中的公开声明；权衡如实陈述。</p>
+    </div>
+    <div class="foot-bottom">
+      <span>Part of the <a href="https://psyverse.fun">Psyverse</a> portfolio · 收录于 Psyverse 作品集 · See also <a href="https://psy.psyverse.fun">psy.psyverse.fun</a> · <a href="https://privacy.psyverse.fun">privacy.psyverse.fun</a></span>
+      <span>Compiled April 2026 · 编纂于 2026 年 4 月</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://analytics-dashboard-two-blue.vercel.app/tracker.js" defer></script>
+<script>
+(function () {
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.06 });
+  els.forEach((el) => io.observe(el));
+})();
+
+const RANKINGS = {
+  tps: {
+    en: [
+      { rank: "Solana", reason: "2,000–5,000 sustained TPS on a single L1. Fastest production chain by raw measured throughput." },
+      { rank: "Cosmos (IBC)", reason: "~10,000 aggregate TPS across IBC zones. Sharded by sovereign chain rather than shard." },
+      { rank: "Arbitrum", reason: "~4,000 TPS via optimistic rollup batching to Ethereum." },
+      { rank: "Polygon (zkEVM + PoS)", reason: "~2,000–7,000 across both arms. Volume leader in EVM-compatible cheap transactions." },
+      { rank: "Psy Protocol ★", reason: "Design target millions of TPS via 128+ realm shards. Active development; not yet validated at sustained mainnet load." },
+    ],
+    zh: [
+      { rank: "Solana", reason: "单 L1 持续 2,000-5,000 TPS。按实测原始吞吐计的最快生产链。" },
+      { rank: "Cosmos (IBC)", reason: "跨 IBC 域合计约 10,000 TPS。按主权链而非分片划分。" },
+      { rank: "Arbitrum", reason: "约 4,000 TPS，通过乐观式卷叠批量提交到以太坊。" },
+      { rank: "Polygon（zkEVM + PoS）", reason: "两条线合计约 2,000-7,000。EVM 兼容廉价交易的体量领头羊。" },
+      { rank: "Psy 协议 ★", reason: "通过 128+ 分片域实现百万级 TPS 设计目标。活跃开发中；尚未在持续主网负载下验证。" },
+    ],
+  },
+  cost: {
+    en: [
+      { rank: "Cosmos / Solana", reason: "Sub-cent transactions sustained. Cosmos via low-fee Tendermint; Solana via low-cost compute units." },
+      { rank: "Polygon PoS", reason: "~$0.01 fees, EVM-compatible. The mass-market choice for emerging-market consumer apps." },
+      { rank: "Avalanche subnets", reason: "Custom subnets can be free or near-zero fee for whitelisted users." },
+      { rank: "Optimism", reason: "~$0.05 per transaction. EVM-compatible. Coinbase Base built on top." },
+      { rank: "Psy Protocol ★", reason: "Sub-cent settlement is a design target driven by sharded architecture. Real cost depends on validator economics, not yet finalized." },
+    ],
+    zh: [
+      { rank: "Cosmos / Solana", reason: "持续亚分钱级交易。Cosmos 凭借低费 Tendermint；Solana 凭借低成本计算单元。" },
+      { rank: "Polygon PoS", reason: "约 $0.01 手续费，EVM 兼容。新兴市场消费应用的大众选择。" },
+      { rank: "Avalanche 子网", reason: "自定义子网对白名单用户可免费或近零费用。" },
+      { rank: "Optimism", reason: "约每笔 $0.05。EVM 兼容。Coinbase Base 基于其构建。" },
+      { rank: "Psy 协议 ★", reason: "亚分钱级结算是分片架构驱动的设计目标。实际成本取决于验证者经济学，尚未最终敲定。" },
+    ],
+  },
+  decent: {
+    en: [
+      { rank: "Bitcoin", reason: "~17,000 nodes globally; single client implementation but the most-attacked + battle-tested protocol in history." },
+      { rank: "Ethereum", reason: "~1,000,000 validators · 5+ independent client implementations · most diverse client distribution in crypto." },
+      { rank: "Cosmos Hub", reason: "180 active validators, but each independent IBC zone has its own validator set — decentralization at the ecosystem level." },
+      { rank: "Polkadot", reason: "297 active relay-chain validators. Strong validator selection mechanism (NPoS) but small absolute count." },
+      { rank: "Solana", reason: "~1,500 validators. Single client (Agave) is a major risk — the 2024 outage was caused by a bug nobody could route around." },
+    ],
+    zh: [
+      { rank: "比特币", reason: "全球约 17,000 节点；单客户端实现但是史上被攻击最多、经久验证的协议。" },
+      { rank: "以太坊", reason: "约 100 万验证者 · 5+ 独立客户端实现 · 加密领域最多样化的客户端分布。" },
+      { rank: "Cosmos Hub", reason: "180 个活跃验证者，但每条独立 IBC 域有自己的验证者集合——生态层面的去中心化。" },
+      { rank: "波卡", reason: "297 个活跃中继链验证者。验证者选择机制（NPoS）强但绝对数量小。" },
+      { rank: "Solana", reason: "约 1,500 验证者。单客户端（Agave）是重大风险——2024 年宕机由无人能绕开的 bug 引发。" },
+    ],
+  },
+  privacy: {
+    en: [
+      { rank: "Psy Protocol ★", reason: "Privacy by default at the L1 level. UTXO + Poseidon commitments. Browser-side proving means user holds keys + compute." },
+      { rank: "Aztec Network", reason: "Privacy on EVM. Hybrid public/private state. Most ambitious privacy-first L2 today; mainnet 2025." },
+      { rank: "Zcash", reason: "Pioneer (2016). Halo 2 removed trusted setup. Pure shielded payments — no smart contracts." },
+      { rank: "Penumbra", reason: "Cosmos zone where every transaction is shielded — including staking, swaps, governance. Mainnet 2024." },
+      { rank: "Namada", reason: "Multi-Asset Shielded Pool — any IBC asset can be shielded. The first 'shielded interchange'." },
+    ],
+    zh: [
+      { rank: "Psy 协议 ★", reason: "L1 层默认隐私。UTXO + Poseidon 承诺。浏览器端证明意味着用户同时持有密钥与算力。" },
+      { rank: "Aztec Network", reason: "EVM 上的隐私。公私状态混合。当今最雄心勃勃的隐私优先 L2；2025 年主网。" },
+      { rank: "Zcash", reason: "先驱（2016）。Halo 2 取消可信设置。纯屏蔽支付——无智能合约。" },
+      { rank: "Penumbra", reason: "Cosmos 域，每笔交易（含质押、兑换、治理）皆为屏蔽。2024 年主网。" },
+      { rank: "Namada", reason: "多资产屏蔽池——任何 IBC 资产均可屏蔽。首个「屏蔽中转站」。" },
+    ],
+  },
+  composite: {
+    en: [
+      { rank: "Ethereum", reason: "Best composite of security + decentralization + ecosystem maturity. The default chain for any application that needs longevity over speed." },
+      { rank: "Solana", reason: "Best composite of speed + ecosystem + cost. The choice when latency matters and you can accept centralization risk." },
+      { rank: "Cosmos / Polkadot", reason: "Best composite of cross-chain capability + sovereignty. The choice when your application needs its own chain." },
+      { rank: "Bitcoin", reason: "Best composite of security + uptime + simplicity. The choice when programmability isn't required." },
+      { rank: "Psy Protocol ★", reason: "Best composite of privacy + scale + cross-chain — when validated. The choice for the regime nobody is in yet: agent-driven, privacy-required, sub-cent." },
+    ],
+    zh: [
+      { rank: "以太坊", reason: "安全 + 去中心化 + 生态成熟度的最佳组合。任何重持久性甚于速度的应用的默认链。" },
+      { rank: "Solana", reason: "速度 + 生态 + 成本的最佳组合。当延迟重要且可接受中心化风险时的选择。" },
+      { rank: "Cosmos / 波卡", reason: "跨链能力 + 主权的最佳组合。当应用需要自有链时的选择。" },
+      { rank: "比特币", reason: "安全 + 在线时长 + 简洁的最佳组合。当不需要可编程性时的选择。" },
+      { rank: "Psy 协议 ★", reason: "隐私 + 规模 + 跨链的最佳组合——一经验证。无人所处之未来状态的选择：智能体驱动、隐私要求、亚分钱级。" },
+    ],
+  },
+};
+
+function renderBest(key) {
+  const data = RANKINGS[key];
+  const list = document.getElementById('best-list');
+  list.innerHTML = `
+    <div class="b-en">
+      <ol>${data.en.map(d => `<li><div><b>${d.rank}</b>${d.reason}</div></li>`).join('')}</ol>
+    </div>
+    <div class="b-zh">
+      <ol>${data.zh.map(d => `<li><div><b>${d.rank}</b>${d.reason}</div></li>`).join('')}</ol>
+    </div>
+  `;
+}
+renderBest('tps');
+document.querySelectorAll('.best-tab').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.best-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderBest(btn.dataset.key);
+  });
+});
+</script>
+</body>
+</html>
